@@ -1,0 +1,90 @@
+{
+  "preamble": {
+    "title": "mi-proyecto/on-chain",
+    "description": "On-chain validators for mi-proyecto",
+    "version": "0.0.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.24+bacbeb3"
+    },
+    "license": "Apache-2.0"
+  },
+  "validators": [
+    {
+      "title": "prestamo_libro.prestamo_libro.spend",
+      "datum": {
+        "title": "datum_opt",
+        "schema": {
+          "$ref": "#/definitions/prestamo_libro~1PrestamoDatum"
+        }
+      },
+      "redeemer": {
+        "title": "redeemer",
+        "schema": {
+          "$ref": "#/definitions/prestamo_libro~1AccionLibro"
+        }
+      },
+      "compiledCode": "59017801010029800aba2aba1aab9faab9eaab9dab9a48888896600264653001300700198039804000cdc3a400530070024888966002600460106ea800e26466453001159800980098059baa0028cc004c038c030dd500148c03cc040c040c040c040c040c040c040c04000644646600200200644b30010018a508acc004cdc79bae30120010038a518998010011809800a01c40449112cc004c010c038dd500544cc004dd6180118079baa007375c6022601e6ea800e2b30013300137586004601e6ea801cdd7180898079baa0038992cc004c024c03cdd5000c4cdc41bad301230133013301037540086eb4c048c040dd5000c528201c3011300f37546022601e6ea8c044c048c048c048c048c048c048c048c03cdd5003c528201a40348b201498059baa0079807001a444b300130040028acc004c03cdd5005400e2c80822b300130080028acc004c03cdd5005400e2c80822c806900d0c030c034004dc3a400060126ea800e2c8038600e00260066ea801e29344d95900101",
+      "hash": "f077b00fd4490d9844e6ee3dd07a2699308d6a8a6e962d716453a163"
+    },
+    {
+      "title": "prestamo_libro.prestamo_libro.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "compiledCode": "59017801010029800aba2aba1aab9faab9eaab9dab9a48888896600264653001300700198039804000cdc3a400530070024888966002600460106ea800e26466453001159800980098059baa0028cc004c038c030dd500148c03cc040c040c040c040c040c040c040c04000644646600200200644b30010018a508acc004cdc79bae30120010038a518998010011809800a01c40449112cc004c010c038dd500544cc004dd6180118079baa007375c6022601e6ea800e2b30013300137586004601e6ea801cdd7180898079baa0038992cc004c024c03cdd5000c4cdc41bad301230133013301037540086eb4c048c040dd5000c528201c3011300f37546022601e6ea8c044c048c048c048c048c048c048c048c03cdd5003c528201a40348b201498059baa0079807001a444b300130040028acc004c03cdd5005400e2c80822b300130080028acc004c03cdd5005400e2c80822c806900d0c030c034004dc3a400060126ea800e2c8038600e00260066ea801e29344d95900101",
+      "hash": "f077b00fd4490d9844e6ee3dd07a2699308d6a8a6e962d716453a163"
+    }
+  ],
+  "definitions": {
+    "Int": {
+      "dataType": "integer"
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "prestamo_libro/AccionLibro": {
+      "title": "AccionLibro",
+      "anyOf": [
+        {
+          "title": "Devolver",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": []
+        },
+        {
+          "title": "ReclamarGarantia",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        }
+      ]
+    },
+    "prestamo_libro/PrestamoDatum": {
+      "title": "PrestamoDatum",
+      "anyOf": [
+        {
+          "title": "PrestamoDatum",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "dueno",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "lector",
+              "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+            },
+            {
+              "title": "fecha_limite",
+              "$ref": "#/definitions/Int"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
